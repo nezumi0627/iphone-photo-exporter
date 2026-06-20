@@ -87,7 +87,7 @@ async def _cmd_export(args: argparse.Namespace) -> int:
     console.print("\n[cyan]既存ファイルをスキャン中...[/cyan]")
     existing = scan_existing(output_root)
     if existing:
-        console.print(f"  既存: [bold]{len(existing):,}[/bold] ファイル")
+        console.print(f"  既存: [bold]{sum(len(v) for v in existing.values()):,}[/bold] ファイル ({len(existing):,} ユニーク名)")
     else:
         console.print("  既存ファイルなし (初回エクスポート)")
 

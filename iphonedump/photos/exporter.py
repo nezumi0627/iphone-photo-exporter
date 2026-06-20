@@ -131,7 +131,7 @@ class PhotoExporter:
         output_root: Path,
         workers: int,
         photos_map: dict[str, datetime],
-        existing: dict[str, int],
+        existing: dict[str, set[int]],
     ) -> None:
         self._output_root = output_root
         self._workers = workers
@@ -247,7 +247,7 @@ class PhotoExporter:
             lock: stats 更新用の asyncio.Lock
         """
         # --- 既存ファイルチェック (DL前にスキップ) ---
-        if f.name in self._existing and self._existing[f.name] == f.size:
+        if f.size in self._existing.get(f.name, set()):
             async with lock:
                 logger.debug("Skip (existing): %s", f.name)
                 stats.skipped += 1
@@ -299,7 +299,7 @@ class PhotoExporter:
                 stats.date_sources[date_result.source] = (
                     stats.date_sources.get(date_result.source, 0) + 1
                 )
-                self._existing[f.name] = f.size
+                self._existing.setdefault(f.name, set()).add(f.size)
         except Exception as exc:
             async with lock:
                 logger.error("Save failed: %s - %s", f.name, exc)

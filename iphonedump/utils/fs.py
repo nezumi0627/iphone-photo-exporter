@@ -28,7 +28,7 @@ def human_size(nbytes: int) -> str:
     return f"{value:.1f} TB"
 
 
-def scan_existing(root: Path) -> dict[str, int]:
+def scan_existing(root: Path) -> dict[str, set[int]]:
     """出力ルートディレクトリ配下の全ファイルをスキャンし
     ``{ファイル名: サイズ(bytes)}`` の辞書を返す。
 
@@ -39,16 +39,17 @@ def scan_existing(root: Path) -> dict[str, int]:
         root: スキャン対象のルートディレクトリ
 
     Returns:
-        ファイル名をキー、ファイルサイズ(bytes)を値とする辞書。
+        ファイル名をキー、サイズの set を値とする辞書。
+        同名ファイルが複数フォルダにある場合も全サイズを保持する。
         ディレクトリが存在しない場合は空辞書を返す。
     """
     if not root.exists():
         return {}
 
-    mapping: dict[str, int] = {}
+    mapping: dict[str, set[int]] = {}
     for p in root.rglob("*"):
         if p.is_file():
-            mapping[p.name] = p.stat().st_size
+            mapping.setdefault(p.name, set()).add(p.stat().st_size)
 
     logger.debug("Scanned %d existing files under %s", len(mapping), root)
     return mapping
