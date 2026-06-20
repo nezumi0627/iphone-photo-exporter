@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iphonedump"
+version = "0.1.0"
+description = "Export iPhone photos/videos to Windows with accurate date organization"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "nezumi0627" }]
+requires-python = ">=3.11"
+keywords = ["iphone", "photos", "export", "ios", "pymobiledevice3"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: System :: Filesystems",
+]
+dependencies = [
+    "pymobiledevice3>=9.0.0",
+    "pillow>=10.0.0",
+    "pillow-heif>=0.15.0",
+    "exifread>=3.0.0",
+    "piexif>=1.1.3",
+    "rich>=13.0.0",
+]
+
+[project.scripts]
+iphonedump = "iphonedump.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/nezumi0627/iphonedump"
+Issues = "https://github.com/nezumi0627/iphonedump/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["iphonedump"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "iphonedump/",
+    "tests/",
+    "docs/",
+    "README.md",
+    "LICENSE",
+    "pyproject.toml",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
